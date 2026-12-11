@@ -13,6 +13,8 @@ function assertAdmin(){if(!isAdmin||!user?.emailVerified)throw Error('Yönetici 
 function guard(){if(!user?.emailVerified)throw Error('Doğrulanmış hesap gerekli.');if(!navigator.onLine)throw Error('Online bağlantı gerekli.');if(!isAdmin&&(moderation.banned||control.maintenance))throw Error('Hesap kısıtlı veya bakım modu açık.')}
 async function connect(){if(sdk)return;if(loading)return loading;loading=(async()=>{if(!firebaseConfig.apiKey||!firebaseConfig.projectId)throw Error('Firebase henüz yapılandırılmadı. firebase-config.js dosyasını doldur.');if(!navigator.onLine)throw Error('Online dünya için internet gerekli.');const root='https://www.gstatic.com/firebasejs/11.10.0/';const [app,a,f]=await Promise.all([import(root+'firebase-app.js'),import(root+'firebase-auth.js'),import(root+'firebase-firestore.js')]);sdk={...a,...f};const instance=app.initializeApp(firebaseConfig);auth=a.getAuth(instance);db=f.getFirestore(instance);a.onAuthStateChanged(auth,u=>authChanged(u).catch(err));})();try{await loading}catch(e){loading=null;throw e}}
 function authText(t){text('authInfo',t)}
+function verifyMessage(u){return `${u?.email||'Hesabın'} — e-posta adresini doğrula. Yanlış hesaptaysan oturumu kapat ve kendi Google hesabınla giriş yap.`;}
+function accountMessage(u){return u?.emailVerified?`${u.email||'Hesabın'} bağlı. Oturumunu buradan kapatabilirsin.`:u?verifyMessage(u):'Google veya e-posta ile devam et.';}
 let engineLoaded=false,engineLoading=null,engineUid='',requestedTest=false;
 function lock(title,message){text('lockTitle',title);text('lockMessage',message);$('connectionLock').hidden=false;if(window.BloomSession)window.BloomSession.paused=true;}
 function unlock(){ $('connectionLock').hidden=true;if(window.BloomSession)window.BloomSession.paused=false; }
@@ -22,7 +24,7 @@ async function authChanged(u){
  let rev=++session;for(const stop of stops)stop();stops=[];user=u;profile=null;isAdmin=false;world={};control={};moderation={};seenEffect='';data={};profileNames.clear();stopEffect();$('hub').hidden=true;unlock();
  if(!u){sessionStorage.removeItem('bloom132.test');menu('v1.3.2 · Giriş yaparak bahçeni aç');$('menuAccount').hidden=true;return;}
  $('menuAccount').hidden=false;
- if(!u.emailVerified){$('authBox').hidden=false;authText('E-posta adresini doğrula. Ardından doğrulamayı kontrol et.');menu('E-posta doğrulaması gerekli');return;}
+ if(!u.emailVerified){$('authBox').hidden=false;authText(verifyMessage(u));menu('E-posta doğrulaması gerekli');return;}
  try{
   const token=await u.getIdTokenResult();if(rev!==session)return;
   isAdmin=token.claims.email_verified===true&&token.claims.bloomAdminV2===true;
@@ -35,8 +37,8 @@ async function authChanged(u){
   nav();await show(profile?(requestedTest?'test':'garden'):'settings');heartbeat();
  }catch(e){menu('Online bağlantı kurulamadı');$('authBox').hidden=false;authText(e.message);err(e);}
 }
-$('onlineStart').onclick=async()=>{if(engineLoaded||engineLoading)return;if(user?.emailVerified){try{guard();return show(profile?(requestedTest?'test':'garden'):'settings')}catch(e){$('authBox').hidden=false;authText(e.message);return}} $('authBox').hidden=false;authText('Bağlantı kuruluyor…');try{await connect();authText(user&&!user.emailVerified?'E-posta adresini doğrula.':'Google veya e-posta ile devam et.')}catch(e){authText(e.message);err(e)}};
-$('closeAuth').onclick=()=>$('authBox').hidden=true;$('menuAccount').onclick=()=>{$('authBox').hidden=false;authText(user?.emailVerified?'Hesabın bağlı. Oturumunu buradan kapatabilirsin.':'E-posta doğrulaması gerekli.');};
+$('onlineStart').onclick=async()=>{if(engineLoaded||engineLoading)return;if(user?.emailVerified){try{guard();return show(profile?(requestedTest?'test':'garden'):'settings')}catch(e){$('authBox').hidden=false;authText(e.message);return}} $('authBox').hidden=false;authText('Bağlantı kuruluyor…');try{await connect();authText(accountMessage(auth?.currentUser||user))}catch(e){authText(e.message);err(e)}};
+$('closeAuth').onclick=()=>{$('authBox').hidden=true;if(!engineLoaded)$('onlineStart').focus();};$('menuAccount').onclick=()=>{$('authBox').hidden=false;authText(accountMessage(auth?.currentUser||user));};
 async function authAction(fn){try{await connect();await fn()}catch(e){authText(e.message);err(e)}}
 $('google').onclick=()=>authAction(()=>sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()));
 $('login').onclick=()=>authAction(()=>sdk.signInWithEmailAndPassword(auth,val('email').trim(),val('password')));

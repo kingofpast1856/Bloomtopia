@@ -9,7 +9,7 @@ function text(id,t){$(id).textContent=t}
 function row(title,desc,actions='',image=''){return `<div class="row">${image?`<img src="${esc(image)}" alt="">`:''}<div class="grow"><h3>${esc(title)}</h3><p>${esc(desc)}</p></div><div class="actions">${actions}</div></div>`}
 const path=(...p)=>sdk.doc(db,...p), col=(...p)=>sdk.collection(db,...p), stamp=()=>sdk.serverTimestamp(), read=async(...p)=>{let d=await sdk.getDoc(path(...p));return d.exists()?{id:d.id,...d.data()}:null}, list=async(c,...constraints)=>(await sdk.getDocs(sdk.query(c,...constraints))).docs.map(d=>({id:d.id,...d.data()})), lim=n=>sdk.limit(n), where=(...a)=>sdk.where(...a), recent=a=>[...a].sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)), write=(p,v)=>sdk.setDoc(path(...p),v), add=(p,v)=>sdk.addDoc(col(...p),v), update=(p,v)=>sdk.updateDoc(path(...p),v), remove=(...p)=>sdk.deleteDoc(path(...p)), mine=()=>user.uid;
 function name(id){return profileNames.get(id)||id?.slice(0,8)||'—'}
-function assertAdmin(){if(!isAdmin||!user?.emailVerified||user.email!=='admin@gmail.com')throw Error('Yönetici yetkisi gerekli.')}
+function assertAdmin(){if(!isAdmin||!user?.emailVerified)throw Error('Yönetici yetkisi gerekli.')}
 function guard(){if(!user?.emailVerified)throw Error('Doğrulanmış hesap gerekli.');if(!navigator.onLine)throw Error('Online bağlantı gerekli.');if(!isAdmin&&(moderation.banned||control.maintenance))throw Error('Hesap kısıtlı veya bakım modu açık.')}
 async function connect(){if(sdk)return;if(loading)return loading;loading=(async()=>{if(!firebaseConfig.apiKey||!firebaseConfig.projectId)throw Error('Firebase henüz yapılandırılmadı. firebase-config.js dosyasını doldur.');if(!navigator.onLine)throw Error('Online dünya için internet gerekli.');const root='https://www.gstatic.com/firebasejs/11.10.0/';const [app,a,f]=await Promise.all([import(root+'firebase-app.js'),import(root+'firebase-auth.js'),import(root+'firebase-firestore.js')]);sdk={...a,...f};const instance=app.initializeApp(firebaseConfig);auth=a.getAuth(instance);db=f.getFirestore(instance);a.onAuthStateChanged(auth,u=>authChanged(u).catch(err));})();try{await loading}catch(e){loading=null;throw e}}
 function authText(t){text('authInfo',t)}
@@ -25,7 +25,7 @@ async function authChanged(u){
  if(!u.emailVerified){$('authBox').hidden=false;authText('E-posta adresini doğrula. Ardından doğrulamayı kontrol et.');menu('E-posta doğrulaması gerekli');return;}
  try{
   const token=await u.getIdTokenResult();if(rev!==session)return;
-  isAdmin=token.claims.email==='admin@gmail.com'&&token.claims.email_verified===true&&token.claims.bloomAdmin===true;
+  isAdmin=token.claims.email_verified===true&&token.claims.bloomAdminV2===true;
   const [p,c,m]=await Promise.all([sdk.getDocFromServer(path('profiles',u.uid)),sdk.getDocFromServer(path('world','control')),sdk.getDocFromServer(path('moderation',u.uid))]);if(rev!==session)return;
   profile=p.exists()?{id:p.id,...p.data()}:null;control=c.exists()?c.data():{};moderation=m.exists()?m.data():{};guard();
   requestedTest=isAdmin&&sessionStorage.getItem('bloom132.test')==='1';

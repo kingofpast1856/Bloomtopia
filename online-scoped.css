@@ -1,0 +1,125 @@
+:is(#hub,#authBox,#effect,#toasts) button,:is(#hub,#authBox,#effect,#toasts) input,:is(#hub,#authBox,#effect,#toasts) select,:is(#hub,#authBox,#effect,#toasts) textarea{font-family:system-ui,sans-serif}
+:is(#hub,#authBox,#effect,#toasts) .sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 0%,#6e9a6266,transparent 55%),radial-gradient(ellipse at 0% 70%,#35796155,transparent 50%),linear-gradient(130deg,#102d28,#142f35)}
+:is(#hub,#authBox,#effect,#toasts) button,:is(#hub,#authBox,#effect,#toasts) a.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:11px;border:1px solid #ffffff24;background:#2e5146;color:var(--ink);font-weight:700;text-decoration:none;transition:transform .15s,background .15s;max-width:100%}
+:is(#hub,#authBox,#effect,#toasts) button:hover,:is(#hub,#authBox,#effect,#toasts) a.btn:hover{background:#46725d;transform:translateY(-1px)}
+:is(#hub,#authBox,#effect,#toasts) button:disabled{opacity:.5;cursor:not-allowed}
+:is(#hub,#authBox,#effect,#toasts) button:focus-visible,:is(#hub,#authBox,#effect,#toasts) a:focus-visible{outline:3px solid var(--gold)}
+:is(#hub,#authBox,#effect,#toasts) .btn{padding:12px 18px}
+:is(#hub,#authBox,#effect,#toasts) .green{background:linear-gradient(#7fc576,#3c8e54)!important;color:#102c25!important;border-color:#a0e1a0!important;box-shadow:0 3px 0 #245d3d}
+:is(#hub,#authBox,#effect,#toasts) .gold{background:linear-gradient(#ffe4a2,#d8a64b)!important;color:#483313!important;border-color:#ffe1a6!important;box-shadow:0 3px 0 #88652e}
+:is(#hub,#authBox,#effect,#toasts) .danger{background:#713e47!important}
+:is(#hub,#authBox,#effect,#toasts) .buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+:is(#hub,#authBox,#effect,#toasts) .buttons img,:is(#hub,#authBox,#effect,#toasts) button img{width:27px;height:27px;object-fit:contain}
+:is(#hub,#authBox,#effect,#toasts) .top{max-width:1450px;margin:auto;padding:18px 26px;display:flex;gap:15px;align-items:center;justify-content:space-between}
+:is(#hub,#authBox,#effect,#toasts) .brand{display:flex;align-items:center;gap:10px;color:#fff0d3;font-weight:950;font-size:23px;line-height:1.1;letter-spacing:-1px;text-decoration:none}
+:is(#hub,#authBox,#effect,#toasts) .brand b{color:#98d88c}
+:is(#hub,#authBox,#effect,#toasts) .brand small{display:block;font-size:10px;letter-spacing:2px;margin-top:6px;color:#b2cbb3}
+:is(#hub,#authBox,#effect,#toasts) .brand img{width:54px;height:54px}
+:is(#hub,#authBox,#effect,#toasts) .pill,:is(#hub,#authBox,#effect,#toasts) .eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;color:var(--gold)}
+:is(#hub,#authBox,#effect,#toasts) .pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;background:#163e33}
+:is(#hub,#authBox,#effect,#toasts) .hero{max-width:1100px;margin:34px auto 24px;min-height:410px;padding:46px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;position:relative;overflow:hidden;border:1px solid #a5c98a47;border-radius:27px;background:linear-gradient(115deg,#234e3c,#315e44 53%,#6e9361);box-shadow:0 25px 70px #001a1a77}
+:is(#hub,#authBox,#effect,#toasts) .hero h1{font-size:clamp(50px,8vw,93px);line-height:.94;letter-spacing:-5px;margin:18px 0;color:#fff2d4}
+:is(#hub,#authBox,#effect,#toasts) .hero em{font-style:normal;color:#b7e692}
+:is(#hub,#authBox,#effect,#toasts) .hero p{max-width:490px}
+:is(#hub,#authBox,#effect,#toasts) .hero-art{position:relative;min-height:320px;background:radial-gradient(ellipse at center,#d6e8a355,transparent 70%);animation:appear .5s ease}
+:is(#hub,#authBox,#effect,#toasts) .hero-art img{position:absolute;object-fit:contain;filter:drop-shadow(0 15px 12px #16291b88)}
+:is(#hub,#authBox,#effect,#toasts) .tree{width:80%;height:90%;left:0;bottom:8%}
+:is(#hub,#authBox,#effect,#toasts) .flower{width:55%;height:65%;right:0;bottom:3%}
+:is(#hub,#authBox,#effect,#toasts) .pet{width:37%;height:37%;left:27%;bottom:0}
+:is(#hub,#authBox,#effect,#toasts) .muted,:is(#hub,#authBox,#effect,#toasts) small{color:var(--dim)}
+:is(#hub,#authBox,#effect,#toasts) .features{max-width:1100px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+:is(#hub,#authBox,#effect,#toasts) .features article,:is(#hub,#authBox,#effect,#toasts) .card{border:1px solid var(--line);background:linear-gradient(145deg,#264a3f,#1a3731);padding:18px;border-radius:16px}
+:is(#hub,#authBox,#effect,#toasts) .features img{width:43px;height:43px;object-fit:contain}
+:is(#hub,#authBox,#effect,#toasts) .features h3,:is(#hub,#authBox,#effect,#toasts) .card h3{margin:5px 0 8px}
+:is(#hub,#authBox,#effect,#toasts) .features p,:is(#hub,#authBox,#effect,#toasts) .card p{margin:5px 0;color:var(--dim)}
+#hub{max-width:1450px;margin:0 auto;padding:12px 24px 30px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:17px}
+:is(#hub,#authBox,#effect,#toasts) .rail{display:flex;flex-direction:column;gap:7px;position:sticky;top:10px;align-self:start}
+:is(#hub,#authBox,#effect,#toasts) .rail button{justify-content:flex-start;text-align:left;padding:11px 12px;background:#20463b}
+:is(#hub,#authBox,#effect,#toasts) .rail button.active{background:linear-gradient(#467b56,#315d46);border-color:#a4d49466;color:#fff1c5}
+:is(#hub,#authBox,#effect,#toasts) .mainpanel{min-width:0;background:#132f2bcc;border:1px solid var(--line);border-radius:22px;padding:22px;min-height:70vh}
+:is(#hub,#authBox,#effect,#toasts) .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+:is(#hub,#authBox,#effect,#toasts) .sectionhead h2{font-size:31px;line-height:1.1;margin:6px 0}
+:is(#hub,#authBox,#effect,#toasts) .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+:is(#hub,#authBox,#effect,#toasts) .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);background:#213e36;border-radius:12px;margin:7px 0}
+:is(#hub,#authBox,#effect,#toasts) .row>img{width:42px;height:42px;object-fit:contain}
+:is(#hub,#authBox,#effect,#toasts) .row .grow{flex:1;min-width:130px;overflow-wrap:anywhere}
+:is(#hub,#authBox,#effect,#toasts) .row h3{margin:0;font-size:16px}
+:is(#hub,#authBox,#effect,#toasts) .row p{margin:2px 0;font-size:13px}
+:is(#hub,#authBox,#effect,#toasts) .tag{background:#c5a35c23;color:#f9d98c;border:1px solid #f5d18333;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800}
+:is(#hub,#authBox,#effect,#toasts) .badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+:is(#hub,#authBox,#effect,#toasts) .badge{padding:12px 8px;border:1px solid var(--line);border-radius:14px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#b79f4933,#214138 80%);overflow-wrap:anywhere}
+:is(#hub,#authBox,#effect,#toasts) .badge img{width:78px;height:78px;object-fit:contain}
+:is(#hub,#authBox,#effect,#toasts) .badge.locked img{filter:grayscale(1);opacity:.45}
+:is(#hub,#authBox,#effect,#toasts) .badge h3{font-size:14px;margin:5px 0}
+:is(#hub,#authBox,#effect,#toasts) .badge p{font-size:11px;color:var(--dim);min-height:32px}
+:is(#hub,#authBox,#effect,#toasts) .badge button{padding:6px 9px;font-size:12px}
+:is(#hub,#authBox,#effect,#toasts) .overlay{position:fixed;inset:0;background:#071b19bb;backdrop-filter:blur(8px);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}
+:is(#hub,#authBox,#effect,#toasts) .dialog{position:relative;width:min(430px,100%);padding:25px;border-radius:22px;background:#214238;border:1px solid #d4e7b34d;box-shadow:0 25px 80px #0008;animation:appear .25s ease}
+:is(#hub,#authBox,#effect,#toasts) .dialog h2{margin:6px 0}
+:is(#hub,#authBox,#effect,#toasts) .crest{width:58px}
+:is(#hub,#authBox,#effect,#toasts) .x{position:absolute;right:13px;top:13px;font-size:23px;padding:0 9px}
+:is(#hub,#authBox,#effect,#toasts) .divider{text-align:center;color:var(--dim);margin:12px 0}
+:is(#hub,#authBox,#effect,#toasts) label{display:block;color:#d6e7d4;font-size:13px;font-weight:650;margin:10px 0}
+:is(#hub,#authBox,#effect,#toasts) input:not([type=checkbox]),:is(#hub,#authBox,#effect,#toasts) textarea,:is(#hub,#authBox,#effect,#toasts) select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #8ab59d55;border-radius:9px;background:#102e29;color:#ffefd0;font-size:15px}
+:is(#hub,#authBox,#effect,#toasts) textarea{min-height:80px;resize:vertical}
+:is(#hub,#authBox,#effect,#toasts) select{max-width:100%}
+#toasts{position:fixed;z-index:45;bottom:18px;right:16px;max-width:min(420px,90vw)}
+:is(#hub,#authBox,#effect,#toasts) .toast{background:#244c3e;border:1px solid #a6c58e88;box-shadow:0 5px 25px #0007;padding:12px 15px;border-radius:12px;margin-top:7px;animation:appear .2s ease}
+:is(#hub,#authBox,#effect,#toasts) .banner{padding:12px 15px;margin-bottom:15px;border-radius:12px;border:1px solid #e5bc5e66;background:#e5bc5e19;overflow-wrap:anywhere}
+:is(#hub,#authBox,#effect,#toasts) .adminshell{background:radial-gradient(ellipse at 90% 0,#8054b14b,transparent 65%),#231d39;border:1px solid #e3bc7777;border-radius:17px;padding:17px}
+:is(#hub,#authBox,#effect,#toasts) .adminhead{display:flex;align-items:center;gap:13px;padding:8px 0 16px}
+:is(#hub,#authBox,#effect,#toasts) .adminhead img{width:62px}
+:is(#hub,#authBox,#effect,#toasts) .adminhead h3{font-size:24px;margin:0;color:#f8da9c}
+:is(#hub,#authBox,#effect,#toasts) .admintabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+:is(#hub,#authBox,#effect,#toasts) .admintabs button{background:#3d3156;padding:8px 12px;font-size:13px}
+:is(#hub,#authBox,#effect,#toasts) .admintabs .active{background:#8c6b49;color:#fff2d4}
+:is(#hub,#authBox,#effect,#toasts) .adminshell .card{background:#302747;border-color:#e3bc7722}
+:is(#hub,#authBox,#effect,#toasts) .adminshell input,:is(#hub,#authBox,#effect,#toasts) .adminshell select,:is(#hub,#authBox,#effect,#toasts) .adminshell textarea{background:#211a33}
+:is(#hub,#authBox,#effect,#toasts) .adminshell .buttons button{font-size:13px}
+:is(#hub,#authBox,#effect,#toasts) .adminshell .tag{color:#f8dc9d}
+:is(#hub,#authBox,#effect,#toasts) #gardenFrame{width:100%;height:min(75vh,860px);min-height:390px;border:1px solid #d7e8aa44;border-radius:15px;background:#87c5c4}
+#effect{position:fixed;inset:0;z-index:50;background:#16273bea;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
+#effect img{width:min(240px,55vw);height:240px;object-fit:contain;animation:pop .4s ease}
+#effect h2{margin:0;font-size:clamp(25px,5vw,40px)}
+#effect button{background:#3b6550}
+:is(#hub,#authBox,#effect,#toasts) .preview{display:grid;gap:2px;max-width:480px;margin:10px auto;aspect-ratio:1;background:#1b3026;border:4px solid #a98750;overflow:hidden;border-radius:10px}
+:is(#hub,#authBox,#effect,#toasts) .tile{background:#70a351;display:grid;place-items:center;min-width:0;min-height:0}
+:is(#hub,#authBox,#effect,#toasts) .tile img{width:100%;height:100%;object-fit:contain}
+:is(#hub,#authBox,#effect,#toasts) .info{padding:12px;background:#e9d28615;border-radius:12px;color:#f3ddac;margin:10px 0}
+:is(#hub,#authBox,#effect,#toasts) .actions{display:flex;flex-wrap:wrap;gap:6px}
+:is(#hub,#authBox,#effect,#toasts) .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:is(#hub,#authBox,#effect,#toasts) .count{font-size:27px;font-weight:900;color:var(--gold)}
+@keyframes  appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes  pop{from{transform:scale(.7);opacity:.3}to{transform:scale(1);opacity:1}}
+@media (max-width:760px){:is(#hub,#authBox,#effect,#toasts) .top{padding:12px;flex-wrap:wrap}
+:is(#hub,#authBox,#effect,#toasts) .brand{font-size:18px}
+:is(#hub,#authBox,#effect,#toasts) .brand img{width:40px;height:40px}
+:is(#hub,#authBox,#effect,#toasts) .brand small{font-size:8px}
+:is(#hub,#authBox,#effect,#toasts) .hero{margin:10px;padding:25px;grid-template-columns:1fr}
+:is(#hub,#authBox,#effect,#toasts) .hero-art{min-height:210px}
+:is(#hub,#authBox,#effect,#toasts) .hero h1{letter-spacing:-3px}
+:is(#hub,#authBox,#effect,#toasts) .features{margin:10px;grid-template-columns:1fr}
+:is(#hub,#authBox,#effect,#toasts) .features article{padding:13px}
+:is(#hub,#authBox,#effect,#toasts) .features img{float:left;margin-right:10px}
+#hub{padding:8px;grid-template-columns:1fr}
+:is(#hub,#authBox,#effect,#toasts) .rail{position:static;display:flex;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+:is(#hub,#authBox,#effect,#toasts) .rail button{flex:none;font-size:12px;padding:8px}
+:is(#hub,#authBox,#effect,#toasts) .mainpanel{padding:12px;border-radius:13px}
+:is(#hub,#authBox,#effect,#toasts) .sectionhead h2{font-size:24px}
+:is(#hub,#authBox,#effect,#toasts) .split{grid-template-columns:1fr}
+:is(#hub,#authBox,#effect,#toasts) .badgegrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+:is(#hub,#authBox,#effect,#toasts) .adminshell{padding:10px}
+:is(#hub,#authBox,#effect,#toasts) #gardenFrame{height:70dvh}}
+@media (prefers-reduced-motion:reduce){:is(#hub,#authBox,#effect,#toasts) *::before,:is(#hub,#authBox,#effect,#toasts) *::after{animation:none!important;transition:none!important}}
+#effect{overflow:hidden}
+#effect[data-kind^="scare_"]{background:radial-gradient(ellipse,#34283f,#171c2c 70%)}
+#effect[data-kind="disco"],#effect[data-kind="rainbow"]{background:linear-gradient(135deg,#39265fef,#276b65ef,#946a37ef)}
+#effect[data-kind="volcano"]{background:radial-gradient(ellipse at bottom,#a94d32ef,#231c35ef 65%)}
+#effect img.fx-bit{position:absolute;z-index:0;width:40px;height:40px;top:-55px;left:var(--x);opacity:.65;animation:fall 3s var(--delay) linear infinite;pointer-events:none}
+#effect #effectArt,#effect h2,#effect button{position:relative;z-index:2}
+#effect[data-kind="giant"] #effectArt{width:min(350px,70vw);height:300px}
+#effect[data-kind="mini"] #effectArt{width:110px;height:110px}
+#effect[data-kind="balloon"] .fx-bit{animation-direction:reverse}
+#effect[data-kind="ghost"] .fx-bit{opacity:.28}
+@keyframes  fall{from{transform:translateY(-60px) rotate(-12deg)}to{transform:translateY(calc(100vh + 60px)) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){#effect .fx-bit{display:none}}

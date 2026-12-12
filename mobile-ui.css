@@ -1,0 +1,17 @@
+.home-emblem img.home-logo{width:min(340px,76vw);height:auto;max-height:175px;object-fit:contain;filter:drop-shadow(0 9px 14px #102e27aa);animation:logoFloat 5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#home .home-actions #mobileDownload{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}
+#mobileDownload[hidden]{display:none!important}
+.orientation-gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 30%,#2c6554f5,#102c2cf7 72%);backdrop-filter:blur(16px);color:#fff2d2;text-align:center;touch-action:pan-y}
+.orientation-gate[hidden]{display:none!important}
+.orientation-card{width:min(440px,100%);padding:28px 24px 24px;border:1px solid #d9bd78aa;border-radius:26px;background:linear-gradient(150deg,#315d4df2,#19382ff5);box-shadow:0 18px 60px #0008, inset 0 1px #ffffff24}
+.orientation-kicker{font-size:10px;letter-spacing:3px;font-weight:900;color:#c8dfaa;margin:8px 0}
+.orientation-card h2{font-size:clamp(24px,7vw,34px);margin:8px 0;color:#ffe6a4}
+.orientation-card p{font-size:14px;line-height:1.55;color:#e0ead3;margin:0 auto 18px;max-width:330px}
+.orientation-card small{display:block;color:#bfd1bd;font-size:11px;line-height:1.5;margin-top:13px}
+.rotate-illustration{height:116px;display:flex;align-items:center;justify-content:center;gap:14px}
+.phone-shape{width:58px;height:96px;border:5px solid #f7e7bd;border-radius:12px;display:grid;place-items:center;color:#9dd77b;font-size:40px;box-shadow:0 0 22px #b7e88c66;animation:phoneTurn 2.2s ease-in-out infinite}
+.rotate-arrow{font-size:50px;color:#c4ed8c;animation:arrowTurn 2.2s ease-in-out infinite}
+@keyframes phoneTurn{0%,15%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@keyframes arrowTurn{0%,15%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.home-emblem img.home-logo,.phone-shape,.rotate-arrow{animation:none}}
